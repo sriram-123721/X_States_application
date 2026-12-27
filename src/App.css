@@ -1,0 +1,63 @@
+.location-app {
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.location-app h1 {
+  margin: 0 0 28px;
+  color: #1f2933;
+  font-size: 32px;
+  letter-spacing: 0;
+}
+
+.location-selectors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.location-selectors select {
+  min-width: 180px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #aeb6c2;
+  border-radius: 4px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  font-size: 15px;
+}
+
+.location-selectors select:disabled {
+  color: #8a94a3;
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.selection-result {
+  margin-top: 28px;
+  color: #111827;
+  font-size: 18px;
+}
+
+.selection-result strong {
+  font-weight: 700;
+}
+
+.location-error {
+  margin-top: 20px;
+  color: #b42318;
+}
+
+@media (max-width: 640px) {
+  .location-selectors {
+    flex-direction: column;
+  }
+
+  .location-selectors select {
+    width: min(280px, 100%);
+  }
+}
