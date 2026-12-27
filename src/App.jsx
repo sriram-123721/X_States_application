@@ -19,8 +19,9 @@ function App() {
         if (!response.ok) throw new Error('Could not load countries')
         const data = await response.json()
         setCountries(Array.isArray(data) ? data : data.data ?? [])
-      } catch {
-        setError('Unable to load locations.')
+      } catch (requestError) {
+        console.error('Failed to load countries:', requestError)
+        setError('Error loading countries. Please try again.')
       }
     }
 
@@ -45,8 +46,9 @@ function App() {
       if (!response.ok) throw new Error('Could not load states')
       const data = await response.json()
       setStates(Array.isArray(data) ? data : data.data ?? [])
-    } catch {
-      setError('Unable to load states.')
+    } catch (requestError) {
+      console.error('Failed to load states:', requestError)
+      setError('Error loading states. Please try again.')
     }
   }
 
@@ -66,8 +68,9 @@ function App() {
       if (!response.ok) throw new Error('Could not load cities')
       const data = await response.json()
       setCities(Array.isArray(data) ? data : data.data ?? [])
-    } catch {
-      setError('Unable to load cities.')
+    } catch (requestError) {
+      console.error('Failed to load cities:', requestError)
+      setError('Error loading cities. Please try again.')
     }
   }
 
@@ -118,7 +121,11 @@ function App() {
         </select>
       </div>
 
-      {error && <p className="location-error">{error}</p>}
+      {error && (
+        <p className="location-error" role="alert">
+          {error}
+        </p>
+      )}
 
       {country && state && city && (
         <p className="selection-result">
