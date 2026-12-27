@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API_BASE = 'https://crio-location-selector.onrender.com'
+const API_BASE = 'https://location-selector.labs.crio.do'
 
 function App() {
   const [countries, setCountries] = useState([])

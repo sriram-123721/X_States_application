@@ -26,9 +26,10 @@ npm run build
 
 ## Location data source
 
-Location data is currently loaded from the Crio Location Selector API:
+Location data is loaded from the Crio Location Selector API used by the
+assessment:
 
-`https://crio-location-selector.onrender.com`
+`https://location-selector.labs.crio.do`
 
 The app uses these endpoints:
 
@@ -41,9 +42,6 @@ The app uses these endpoints:
 Country and state values are URL-encoded before being added to requests. The
 API response is expected to be an array, or an object with the array in its
 `data` property.
-
-> The API was selected for the current implementation; confirm that it matches
-> the project task requirements before relying on it for submission.
 
 ## Implementation and selection logic
 
